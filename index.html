@@ -1,0 +1,629 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>St. Education Academy - School Website</title>
+    
+    <style>
+        /* ===== GENERAL STYLES ===== */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Arial', sans-serif;
+            line-height: 1.6;
+            color: #333;
+            background-color: #f4f4f4;
+        }
+
+        /* Container for max-width */
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+
+        /* ===== HEADER & NAVIGATION ===== */
+        header {
+            background-color: #003d7a;
+            color: white;
+            padding: 1rem 0;
+            position: sticky;
+            top: 0;
+            box-shadow: 0 2px 5px rgba(0, 0, 0, 0.1);
+            z-index: 100;
+        }
+
+        .header-content {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .school-name {
+            font-size: 1.8rem;
+            font-weight: bold;
+            text-decoration: none;
+            color: white;
+        }
+
+        nav ul {
+            list-style: none;
+            display: flex;
+            gap: 2rem;
+        }
+
+        nav a {
+            color: white;
+            text-decoration: none;
+            transition: color 0.3s ease;
+            font-weight: 500;
+        }
+
+        nav a:hover {
+            color: #ffd700;
+            text-decoration: underline;
+        }
+
+        /* Mobile menu button */
+        .menu-toggle {
+            display: none;
+            background: none;
+            border: none;
+            color: white;
+            font-size: 1.5rem;
+            cursor: pointer;
+        }
+
+        /* ===== SECTIONS ===== */
+        section {
+            padding: 4rem 0;
+            background-color: white;
+            margin: 2rem 0;
+            border-radius: 8px;
+            box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+        }
+
+        section h2 {
+            color: #003d7a;
+            font-size: 2.2rem;
+            margin-bottom: 2rem;
+            border-bottom: 3px solid #ffd700;
+            padding-bottom: 1rem;
+        }
+
+        /* ===== HOME SECTION ===== */
+        #home {
+            background: linear-gradient(135deg, #003d7a 0%, #0056b3 100%);
+            color: white;
+            text-align: center;
+            padding: 6rem 2rem;
+        }
+
+        #home h1 {
+            font-size: 2.8rem;
+            margin-bottom: 1rem;
+        }
+
+        #home p {
+            font-size: 1.2rem;
+            margin-bottom: 2rem;
+            max-width: 600px;
+            margin-left: auto;
+            margin-right: auto;
+        }
+
+        .welcome-banner {
+            background-image: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 400"><rect fill="%23ffd700" width="1200" height="400"/><text x="600" y="200" font-size="80" font-weight="bold" text-anchor="middle" fill="%23003d7a">Welcome to Our School</text></svg>');
+            background-size: cover;
+            background-position: center;
+            padding: 2rem;
+            border-radius: 8px;
+            margin-top: 2rem;
+        }
+
+        .welcome-btn {
+            background-color: #ffd700;
+            color: #003d7a;
+            padding: 0.8rem 2rem;
+            border: none;
+            border-radius: 5px;
+            font-size: 1rem;
+            font-weight: bold;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            margin-top: 1rem;
+        }
+
+        .welcome-btn:hover {
+            background-color: #ffed4e;
+            transform: translateY(-2px);
+            box-shadow: 0 4px 8px rgba(0, 0, 0, 0.2);
+        }
+
+        /* ===== ABOUT SECTION ===== */
+        #about {
+            background-color: #f9f9f9;
+        }
+
+        .about-content {
+            line-height: 1.8;
+            font-size: 1.05rem;
+            color: #555;
+        }
+
+        .about-content p {
+            margin-bottom: 1.5rem;
+        }
+
+        /* ===== COURSES SECTION ===== */
+        #courses {
+            background-color: white;
+        }
+
+        .courses-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 2rem;
+            margin-top: 2rem;
+        }
+
+        .course-card {
+            background: linear-gradient(135deg, #e8f4f8 0%, #f0f0f0 100%);
+            padding: 2rem;
+            border-radius: 8px;
+            border-left: 5px solid #003d7a;
+            box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+            transition: all 0.3s ease;
+        }
+
+        .course-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 6px 15px rgba(0, 0, 0, 0.15);
+            background: linear-gradient(135deg, #d0e8f0 0%, #e8e8e8 100%);
+        }
+
+        .course-card h3 {
+            color: #003d7a;
+            margin-bottom: 1rem;
+            font-size: 1.4rem;
+        }
+
+        .course-card p {
+            color: #666;
+            line-height: 1.6;
+        }
+
+        /* ===== CONTACT SECTION ===== */
+        #contact {
+            background-color: #f9f9f9;
+        }
+
+        .contact-form {
+            max-width: 600px;
+            margin: 2rem auto;
+        }
+
+        .form-group {
+            margin-bottom: 1.5rem;
+        }
+
+        label {
+            display: block;
+            margin-bottom: 0.5rem;
+            color: #003d7a;
+            font-weight: bold;
+        }
+
+        input,
+        textarea {
+            width: 100%;
+            padding: 0.8rem;
+            border: 2px solid #ddd;
+            border-radius: 5px;
+            font-size: 1rem;
+            font-family: Arial, sans-serif;
+            transition: border-color 0.3s ease;
+        }
+
+        input:focus,
+        textarea:focus {
+            outline: none;
+            border-color: #003d7a;
+            box-shadow: 0 0 5px rgba(0, 61, 122, 0.3);
+        }
+
+        textarea {
+            resize: vertical;
+            min-height: 120px;
+        }
+
+        .submit-btn {
+            background-color: #003d7a;
+            color: white;
+            padding: 0.8rem 2rem;
+            border: none;
+            border-radius: 5px;
+            font-size: 1rem;
+            font-weight: bold;
+            cursor: pointer;
+            width: 100%;
+            transition: all 0.3s ease;
+        }
+
+        .submit-btn:hover {
+            background-color: #0056b3;
+            transform: translateY(-2px);
+            box-shadow: 0 4px 8px rgba(0, 0, 0, 0.2);
+        }
+
+        .error-message {
+            color: #d9534f;
+            font-size: 0.9rem;
+            margin-top: 0.3rem;
+            display: none;
+        }
+
+        .error-message.show {
+            display: block;
+        }
+
+        /* ===== FOOTER ===== */
+        footer {
+            background-color: #003d7a;
+            color: white;
+            text-align: center;
+            padding: 2rem;
+            margin-top: 3rem;
+        }
+
+        footer p {
+            margin: 0.5rem 0;
+        }
+
+        /* ===== RESPONSIVE DESIGN ===== */
+        @media (max-width: 768px) {
+            /* Header adjustments */
+            .header-content {
+                justify-content: space-between;
+            }
+
+            nav ul {
+                display: none;
+                flex-direction: column;
+                gap: 0;
+                position: absolute;
+                top: 100%;
+                left: 0;
+                right: 0;
+                background-color: #003d7a;
+                padding: 1rem;
+            }
+
+            nav ul.active {
+                display: flex;
+            }
+
+            nav a {
+                display: block;
+                padding: 0.8rem;
+                border-bottom: 1px solid rgba(255, 255, 255, 0.2);
+            }
+
+            .menu-toggle {
+                display: block;
+            }
+
+            /* Typography adjustments */
+            section h2 {
+                font-size: 1.8rem;
+            }
+
+            #home h1 {
+                font-size: 2rem;
+            }
+
+            #home p {
+                font-size: 1rem;
+            }
+
+            /* Grid adjustments */
+            .courses-grid {
+                grid-template-columns: 1fr;
+            }
+
+            /* Form adjustments */
+            .contact-form {
+                max-width: 100%;
+            }
+        }
+
+        @media (max-width: 480px) {
+            .school-name {
+                font-size: 1.3rem;
+            }
+
+            section {
+                padding: 2rem 1rem;
+                margin: 1rem 0;
+            }
+
+            section h2 {
+                font-size: 1.5rem;
+            }
+
+            #home h1 {
+                font-size: 1.5rem;
+            }
+
+            .welcome-btn,
+            .submit-btn {
+                padding: 0.6rem 1.5rem;
+                font-size: 0.9rem;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- ===== HEADER ===== -->
+    <header>
+        <div class="container">
+            <div class="header-content">
+                <a href="#home" class="school-name">📚 St. Education Academy</a>
+                <button class="menu-toggle" id="menuToggle">☰</button>
+                <nav id="navigation">
+                    <ul>
+                        <li><a href="#home">Home</a></li>
+                        <li><a href="#about">About</a></li>
+                        <li><a href="#courses">Courses</a></li>
+                        <li><a href="#contact">Contact</a></li>
+                    </ul>
+                </nav>
+            </div>
+        </div>
+    </header>
+
+    <!-- ===== HOME SECTION ===== -->
+    <section id="home">
+        <div class="container">
+            <h1>Welcome to St. Education Academy</h1>
+            <p>Where Excellence Meets Innovation in Education</p>
+            <div class="welcome-banner">
+		<br>
+		<br>
+                <button class="welcome-btn" id="welcomeBtn">Click to Welcome</button>
+            </div>
+        </div>
+    </section>
+
+    <!-- ===== ABOUT SECTION ===== -->
+    <section id="about">
+        <div class="container">
+            <h2>About Our School</h2>
+            <div class="about-content">
+                <p>
+                    St. Education Academy is a leading educational institution dedicated to providing quality education
+                    and nurturing the talents of young minds. With over 20 years of experience in the field of education,
+                    we have consistently maintained high standards of teaching and learning.
+                </p>
+                <p>
+                    Our mission is to empower students with knowledge, skills, and values that will enable them to become
+                    responsible citizens and successful professionals. We believe in a holistic approach to education that
+                    combines academic excellence with character development.
+                </p>
+                <p>
+                    Our dedicated team of experienced educators is committed to creating a supportive learning environment
+                    where every student can thrive and reach their full potential.
+                </p>
+            </div>
+        </div>
+    </section>
+
+    <!-- ===== COURSES SECTION ===== -->
+    <section id="courses">
+        <div class="container">
+            <h2>Our Courses</h2>
+            <div class="courses-grid">
+                <!-- Course Card 1 -->
+                <div class="course-card">
+                    <h3>📖 Mathematics</h3>
+                    <p>
+                        Master fundamental mathematical concepts including algebra, geometry, calculus, and statistics.
+                        Perfect for students who want to build a strong foundation in problem-solving and analytical thinking.
+                    </p>
+                </div>
+
+                <!-- Course Card 2 -->
+                <div class="course-card">
+                    <h3>🔬 Science</h3>
+                    <p>
+                        Explore the wonders of physics, chemistry, and biology through hands-on experiments and interactive
+                        learning. Develop a deep understanding of the natural world and scientific principles.
+                    </p>
+                </div>
+
+                <!-- Course Card 3 -->
+                <div class="course-card">
+                    <h3>🌍 English Literature</h3>
+                    <p>
+                        Develop your communication and critical thinking skills through the study of classic and contemporary
+                        literature. Learn to express yourself effectively in written and spoken English.
+                    </p>
+                </div>
+
+                <!-- Course Card 4 -->
+                <div class="course-card">
+                    <h3>💻 Computer Science</h3>
+                    <p>
+                        Learn programming, web development, and digital literacy. Prepare yourself for the digital age with
+                        practical skills in coding and technology applications.
+                    </p>
+                </div>
+
+                <!-- Course Card 5 -->
+                <div class="course-card">
+                    <h3>🎨 Arts & Design</h3>
+                    <p>
+                        Express your creativity through various art forms including painting, sculpture, and digital design.
+                        Develop artistic skills while exploring cultural heritage and contemporary art.
+                    </p>
+                </div>
+
+                <!-- Course Card 6 -->
+                <div class="course-card">
+                    <h3>⚽ Physical Education</h3>
+                    <p>
+                        Build physical fitness, teamwork, and leadership skills through various sports and recreational activities.
+                        Maintain a healthy lifestyle while developing character and discipline.
+                    </p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ===== CONTACT SECTION ===== -->
+    <section id="contact">
+        <div class="container">
+            <h2>Contact Us</h2>
+            <form class="contact-form" id="contactForm">
+                <!-- Name Field -->
+                <div class="form-group">
+                    <label for="name">Full Name:</label>
+                    <input type="text" id="name" name="name" placeholder="Enter your full name">
+                    <span class="error-message" id="nameError">Please enter your name</span>
+                </div>
+
+                <!-- Email Field -->
+                <div class="form-group">
+                    <label for="email">Email Address:</label>
+                    <input type="email" id="email" name="email" placeholder="Enter your email address">
+                    <span class="error-message" id="emailError">Please enter a valid email address</span>
+                </div>
+
+                <!-- Message Field -->
+                <div class="form-group">
+                    <label for="message">Message:</label>
+                    <textarea id="message" name="message" placeholder="Enter your message or inquiry here..."></textarea>
+                    <span class="error-message" id="messageError">Please enter a message</span>
+                </div>
+
+                <!-- Submit Button -->
+                <button type="submit" class="submit-btn">Send Message</button>
+            </form>
+        </div>
+    </section>
+
+    <!-- ===== FOOTER ===== -->
+    <footer>
+        <div class="container">
+            <p>&copy; 2026 St. Education Academy. All rights reserved.</p>
+            <p>📍 123 Education Lane, Learning City | 📞 +1 (555) 123-4567 | 📧 info@steducation.com</p>
+        </div>
+    </footer>
+
+    <!-- ===== JAVASCRIPT ===== -->
+    <script>
+        // ===== MOBILE MENU TOGGLE =====
+        // Get the menu toggle button and navigation menu
+        const menuToggle = document.getElementById('menuToggle');
+        const navigation = document.getElementById('navigation').querySelector('ul');
+
+        // Toggle mobile menu when button is clicked
+        menuToggle.addEventListener('click', function() {
+            navigation.classList.toggle('active');
+        });
+
+        // Close menu when a link is clicked
+        const navLinks = document.querySelectorAll('nav a');
+        navLinks.forEach(link => {
+            link.addEventListener('click', function() {
+                navigation.classList.remove('active');
+            });
+        });
+
+        // ===== WELCOME BUTTON FUNCTIONALITY =====
+        // Get the welcome button and add click event
+        const welcomeBtn = document.getElementById('welcomeBtn');
+        welcomeBtn.addEventListener('click', function() {
+            alert('Welcome to St. Education Academy! 🎓\n\nWe are excited to have you here. Explore our courses and join our learning community!');
+        });
+
+        // ===== CONTACT FORM VALIDATION =====
+        // Get the contact form
+        const contactForm = document.getElementById('contactForm');
+
+        // Add submit event listener to form
+        contactForm.addEventListener('submit', function(event) {
+            // Prevent form from submitting normally
+            event.preventDefault();
+
+            // Get form input values
+            const name = document.getElementById('name').value.trim();
+            const email = document.getElementById('email').value.trim();
+            const message = document.getElementById('message').value.trim();
+
+            // Reset all error messages
+            document.getElementById('nameError').classList.remove('show');
+            document.getElementById('emailError').classList.remove('show');
+            document.getElementById('messageError').classList.remove('show');
+
+            // Initialize validation flag
+            let isValid = true;
+
+            // Validate name field (check if empty)
+            if (name === '') {
+                document.getElementById('nameError').classList.add('show');
+                isValid = false;
+            }
+
+            // Validate email field (check if empty and valid format)
+            if (email === '' || !isValidEmail(email)) {
+                document.getElementById('emailError').classList.add('show');
+                isValid = false;
+            }
+
+            // Validate message field (check if empty)
+            if (message === '') {
+                document.getElementById('messageError').classList.add('show');
+                isValid = false;
+            }
+
+            // If all fields are valid, submit the form
+            if (isValid) {
+                // Show success message
+                alert('Thank you for contacting us, ' + name + '!\n\nWe have received your message and will get back to you soon. 📧');
+
+                // Clear the form fields
+                contactForm.reset();
+            }
+        });
+
+        // ===== EMAIL VALIDATION FUNCTION =====
+        // Function to validate email format using regex pattern
+        function isValidEmail(email) {
+            // Regular expression pattern for email validation
+            const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+            return emailRegex.test(email);
+        }
+
+        // ===== SMOOTH SCROLLING =====
+        // Add smooth scrolling to all navigation links
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function(e) {
+                const href = this.getAttribute('href');
+                // Only apply smooth scroll for section links
+                if (href !== '#' && document.querySelector(href)) {
+                    e.preventDefault();
+                    document.querySelector(href).scrollIntoView({
+                        behavior: 'smooth'
+                    });
+                }
+            });
+        });
+    </script>
+</body>
+</html>
